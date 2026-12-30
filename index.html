@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe0ec, #e8d5ff);
+  text-align: center;
+}
+
+h1 {
+  color: #d63384;
+  margin-top: 45px;
+}
+
+p {
+  color: #784568;
+  font-size: 17px;
+}
+
+#playArea {
+  position: relative;
+  width: 90%;
+  height: 65vh;
+  margin: 20px auto;
+  border: 2px dashed #e88ab5;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.35);
+}
+
+#gift {
+  position: absolute;
+  width: 95px;
+  height: 75px;
+  background: #ff4f87;
+  border: 3px solid white;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #d67a9e;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+#gift::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 100%;
+  background: gold;
+}
+
+#gift span {
+  position: relative;
+  z-index: 1;
+  background: #ff4f87;
+  padding: 5px;
+}
+
+#message {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.95);
+  z-index: 5;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+#message h2 {
+  color: #d63384;
+  font-size: 30px;
+}
+
+button {
+  background: #ff4f87;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday! 🎂</h1>
+<p>Catch your birthday gift if you can! 😜</p>
+
+<div id="playArea">
+  <div id="gift"><span>🎁 GIFT</span></div>
+</div>
+
+<div id="message">
+  <h2>Better luck next time, dear! 😂💗</h2>
+  <p>You really thought you could catch it? 😜</p>
+  <p>Happy Birthday - POOJA ! 🎂❤️</p>
+  <button onclick="location.reload()">Try Again</button>
+</div>
+
+<script>
+const gift = document.getElementById("gift");
+const area = document.getElementById("playArea");
+
+let x = 20, y = 20;
+let dx = 3, dy = 2.5;
+let running = true;
+
+function moveGift() {
+  if (!running) return;
+
+  const maxX = area.clientWidth - gift.offsetWidth;
+  const maxY = area.clientHeight - gift.offsetHeight;
+
+  x += dx;
+  y += dy;
+
+  if (x <= 0 || x >= maxX) dx *= -1;
+  if (y <= 0 || y >= maxY) dy *= -1;
+
+  x = Math.max(0, Math.min(x, maxX));
+  y = Math.max(0, Math.min(y, maxY));
+
+  gift.style.left = x + "px";
+  gift.style.top = y + "px";
+
+  requestAnimationFrame(moveGift);
+}
+
+gift.addEventListener("click", () => {
+  running = false;
+  document.getElementById("message").style.display = "flex";
+});
+
+moveGift();
+</script>
+
+</body>
+</html>
